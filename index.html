@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Latihan Tes Kecermatan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0b2340;
+            --gold: #d4a017;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Style untuk Halaman Login */
+        #login-page {
+            width: 100%;
+            max-width: 400px;
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 8px solid var(--navy);
+        }
+
+        .brand-logo {
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--navy);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .btn-login {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover { background: #1a3a5f; }
+
+        /* Style untuk Daftar Soal (Disembunyikan di awal) */
+        #content-page {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            background: var(--white);
+            padding: 40px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 8px solid var(--navy);
+            margin: 20px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            text-align: left;
+            margin: 25px 0 10px 5px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 5px;
+        }
+
+        .link-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-link {
+            background: var(--white);
+            color: var(--navy);
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1.5px solid var(--navy);
+            transition: 0.3s;
+            display: block;
+        }
+
+        .btn-link:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .info-badge {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            color: #64748b;
+        }
+
+        .wa-footer {
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        .wa-link { color: #25d366; text-decoration: none; font-weight: 700; }
+        .exp { color: #e11d48; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div id="login-page">
+        <div class="brand-logo">Persona Research & Consulting</div>
+        <p style="font-size: 14px; color: #64748b;">Silakan masukkan password untuk mengakses daftar soal.</p>
+        <input type="password" id="passInput" placeholder="Masukkan Password">
+        <button class="btn-login" onclick="checkPassword()">Masuk ke Soal</button>
+        <div id="errMsg" style="color: red; font-size: 12px; margin-top: 10px; display: none;">Password salah!</div>
+    </div>
+
+    <div id="content-page">
+        <div class="brand-logo">Persona Research & Consulting</div>
+        <h2 style="font-size: 18px; margin-bottom: 5px;">Latihan Tes Kecermatan Polri</h2>
+        <div class="info-badge">Berlaku hingga: <span class="exp">01 Juli 2026</span></div>
+
+        <div class="section-title">📊 Tes Kecermatan Angka</div>
+        <div class="link-grid">
+            <a href="angka_mudah_1.html" class="btn-link">Angka Mudah 1</a>
+            <a href="angka_mudah_2.html" class="btn-link">Angka Mudah 2</a>
+            <a href="angka_advance_1.html" class="btn-link">Angka Advance 1</a>
+            <a href="angka_advance_2.html" class="btn-link">Angka Advance 2</a>
+        </div>
+
+        <div class="section-title">🔤 Tes Kecermatan Huruf</div>
+        <div class="link-grid">
+            <a href="huruf_mudah_1.html" class="btn-link">Huruf Mudah 1</a>
+            <a href="huruf_mudah_2.html" class="btn-link">Huruf Mudah 2</a>
+            <a href="huruf_advance_1.html" class="btn-link">Huruf Advance 1</a>
+            <a href="huruf_advance_2.html" class="btn-link">Huruf Advance 2</a>
+        </div>
+
+        <div class="section-title">✨ Tes Kecermatan Simbol</div>
+        <div class="link-grid">
+            <a href="simbol_hilang_mudah1.html" class="btn-link">Simbol Mudah 1</a>
+            <a href="simbol hilang mudah 2.html" class="btn-link">Simbol Mudah 2</a>
+            <a href="simbol_advance_1.html" class="btn-link">Simbol Advance 1</a>
+            <a href="simbol_advance_2.html" class="btn-link">Simbol Advance 2</a>
+        </div>
+
+        <div class="wa-footer">
+            Admin: <a href="https://wa.me/6287742515786" class="wa-link">0877-4251-5786</a>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('passInput').value;
+            const loginPage = document.getElementById('login-page');
+            const contentPage = document.getElementById('content-page');
+            const errMsg = document.getElementById('errMsg');
+
+            if (pass === "persona05") {
+                loginPage.style.display = 'none';
+                contentPage.style.display = 'block';
+                document.title = "Daftar Soal Kecermatan";
+            } else {
+                errMsg.style.display = 'block';
+                document.getElementById('passInput').value = "";
+            }
+        }
+
+        // Memungkinkan tekan Enter untuk login
+        document.getElementById('passInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
